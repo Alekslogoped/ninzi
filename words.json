@@ -1,0 +1,254 @@
+[
+  {
+    "id": "balloon",
+    "word": "шар",
+    "position": "start",
+    "image": "assets/words/balloon.png",
+    "art": "Красный надутый воздушный шар с ниточкой"
+  },
+  {
+    "id": "hat",
+    "word": "шапка",
+    "position": "start",
+    "image": "assets/words/hat.png",
+    "art": "Вязаная шапка с помпоном"
+  },
+  {
+    "id": "fur-coat",
+    "word": "шуба",
+    "position": "start",
+    "image": "assets/words/fur-coat.png",
+    "art": "Распахнутая пушистая шуба с меховым воротником"
+  },
+  {
+    "id": "tire",
+    "word": "шина",
+    "position": "start",
+    "image": "assets/words/tire.png",
+    "art": "Одна чёрная автомобильная шина с протектором, без диска"
+  },
+  {
+    "id": "chocolate",
+    "word": "шоколад",
+    "position": "start",
+    "image": "assets/words/chocolate.png",
+    "art": "Целая плитка шоколада, наполовину открыта обёртка"
+  },
+  {
+    "id": "scarf",
+    "word": "шарф",
+    "position": "start",
+    "image": "assets/words/scarf.png",
+    "art": "Полосатый шарф с бахромой"
+  },
+  {
+    "id": "wardrobe",
+    "word": "шкаф",
+    "position": "start",
+    "image": "assets/words/wardrobe.png",
+    "art": "Двустворчатый шкаф, одна дверца приоткрыта, внутри вешалка"
+  },
+  {
+    "id": "shorts",
+    "word": "шорты",
+    "position": "start",
+    "image": "assets/words/shorts.png",
+    "art": "Короткие шорты с карманами"
+  },
+  {
+    "id": "helmet",
+    "word": "шлем",
+    "position": "start",
+    "image": "assets/words/helmet.png",
+    "art": "Мотоциклетный шлем с откидным визором"
+  },
+  {
+    "id": "hose",
+    "word": "шланг",
+    "position": "start",
+    "image": "assets/words/hose.png",
+    "art": "Скрученный садовый шланг с насадкой"
+  },
+  {
+    "id": "mop",
+    "word": "швабра",
+    "position": "start",
+    "image": "assets/words/mop.png",
+    "art": "Швабра с длинной ручкой и пучком верёвок"
+  },
+  {
+    "id": "chess",
+    "word": "шахматы",
+    "position": "start",
+    "image": "assets/words/chess.png",
+    "art": "Небольшая шахматная доска с чёрными и белыми шахматными фигурами"
+  },
+  {
+    "id": "car",
+    "word": "машина",
+    "position": "middle",
+    "image": "assets/words/car.png",
+    "art": "Яркая легковая машина в три четверти"
+  },
+  {
+    "id": "porridge",
+    "word": "каша",
+    "position": "middle",
+    "image": "assets/words/porridge.png",
+    "art": "Миска густой овсяной каши с кусочком масла и ложкой"
+  },
+  {
+    "id": "pear",
+    "word": "груша",
+    "position": "middle",
+    "image": "assets/words/pear.png",
+    "art": "Жёлтая груша с зелёным листиком"
+  },
+  {
+    "id": "ears",
+    "word": "уши",
+    "position": "middle",
+    "image": "assets/words/ears.png",
+    "art": "Два человеческих уха, левое и правое, парой"
+  },
+  {
+    "id": "cat",
+    "word": "кошка",
+    "position": "middle",
+    "image": "assets/words/cat.png",
+    "art": "Взрослая трёхцветная кошка с длинным хвостом"
+  },
+  {
+    "id": "horse",
+    "word": "лошадь",
+    "position": "middle",
+    "image": "assets/words/horse.png",
+    "art": "Гнедая лошадь с гривой в полный рост"
+  },
+  {
+    "id": "cherry",
+    "word": "вишня",
+    "position": "middle",
+    "image": "assets/words/cherry.png",
+    "art": "Две красные вишенки на соединённых плодоножках"
+  },
+  {
+    "id": "sack",
+    "word": "мешок",
+    "position": "middle",
+    "image": "assets/words/sack.png",
+    "art": "Большой холщовый мешок, сверху завязан верёвкой"
+  },
+  {
+    "id": "pillow",
+    "word": "подушка",
+    "position": "middle",
+    "image": "assets/words/pillow.png",
+    "art": "Пышная квадратная подушка с кантом по краю"
+  },
+  {
+    "id": "tower",
+    "word": "башня",
+    "position": "middle",
+    "image": "assets/words/tower.png",
+    "art": "Отдельная высокая каменная башня с зубцами и узкими окнами"
+  },
+  {
+    "id": "cannon",
+    "word": "пушка",
+    "position": "middle",
+    "image": "assets/words/cannon.png",
+    "art": "Старинная игрушечная пушка на двух колёсах"
+  },
+  {
+    "id": "rooster",
+    "word": "петушок",
+    "position": "middle",
+    "image": "assets/words/rooster.png",
+    "art": "Яркий сказочный петушок с красным гребнем и пышным хвостом"
+  },
+  {
+    "id": "mouse",
+    "word": "мышь",
+    "position": "end",
+    "image": "assets/words/mouse.png",
+    "art": "Серая мышь с длинным тонким хвостом и круглыми ушами"
+  },
+  {
+    "id": "shower",
+    "word": "душ",
+    "position": "end",
+    "image": "assets/words/shower.png",
+    "art": "Душевая лейка на шланге с отчётливыми струйками воды"
+  },
+  {
+    "id": "reed",
+    "word": "камыш",
+    "position": "end",
+    "image": "assets/words/reed.png",
+    "art": "Прибрежные стебли с длинными зелёными листьями и коричневыми початками, привычный детский образ камыша"
+  },
+  {
+    "id": "baby",
+    "word": "малыш",
+    "position": "end",
+    "image": "assets/words/baby.png",
+    "art": "Улыбающийся малыш в комбинезоне с пустышкой, сидит"
+  },
+  {
+    "id": "pencil",
+    "word": "карандаш",
+    "position": "end",
+    "image": "assets/words/pencil.png",
+    "art": "Один заточенный цветной карандаш с видимой древесиной"
+  },
+  {
+    "id": "lily-of-the-valley",
+    "word": "ландыш",
+    "position": "end",
+    "image": "assets/words/lily-of-the-valley.png",
+    "art": "Веточка ландыша с белыми колокольчиками и двумя листьями"
+  },
+  {
+    "id": "ladle",
+    "word": "ковш",
+    "position": "end",
+    "image": "assets/words/ladle.png",
+    "art": "Кухонный металлический ковш с одной длинной ручкой"
+  },
+  {
+    "id": "ruffe",
+    "word": "ёрш",
+    "position": "end",
+    "image": "assets/words/ruffe.png",
+    "art": "Рыба ёрш с колючим поднятым спинным плавником и пятнышками"
+  },
+  {
+    "id": "finish",
+    "word": "финиш",
+    "position": "end",
+    "image": "assets/words/finish.png",
+    "art": "Бегун пересекает клетчатую финишную ленту, без надписей"
+  },
+  {
+    "id": "gouache",
+    "word": "гуашь",
+    "position": "end",
+    "image": "assets/words/gouache.png",
+    "art": "Набор открытых маленьких баночек густой разноцветной гуаши с кистью"
+  },
+  {
+    "id": "mascara",
+    "word": "тушь",
+    "position": "end",
+    "image": "assets/words/mascara.png",
+    "art": "Открытый тюбик туши для ресниц рядом со щёточкой"
+  },
+  {
+    "id": "crumb",
+    "word": "мякиш",
+    "position": "end",
+    "image": "assets/words/crumb.png",
+    "art": "Половинка хлеба с вынутым кусочком мягкого белого мякиша на первом плане"
+  }
+]
