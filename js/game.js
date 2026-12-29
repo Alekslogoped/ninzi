@@ -1,7 +1,8 @@
+import {eyeTime,airborne,endTime,beat,jumpStart} from './dragon.js'
 import {heroes,session,restore,save,award,makeRound,unlocked,positions} from './model.js'
-import {load,manifest,prop} from './assets.js'
-import {paint,chestXY} from './art.js'
-import {ui,nav} from './ui.js'
+import {load,manifest,prop} from './assets.js?gold2'
+import {paint,chestXY} from './art.js?gold2'
+import {ui,nav} from './ui.js?gold2'
 import {openSettings,confirmDialog} from './settings.js'
 import * as sound from './sound.js'
 const $=s=>document.querySelector(s),stage=$('#stage'),loader=$('#loader'),dialog=$('#dialog')
@@ -63,7 +64,10 @@ async function show(scene,travel=false){
   if(!g.round||g.round.index>=g.round.ids.length)return show('map')
   arrive()
  }
- if(scene==='final'&&g.s.stones.length===3)return show('win')
+ if(scene==='final'){
+  if(g.s.stones.length===3)return show('win')
+  g.lookAt=-eyeTime;g.waitForEyes=0
+ }
  if(scene==='intro')begin('intro',9630)
  stable()
  loader.textContent='Загрузка…'
@@ -166,9 +170,11 @@ function insert(i,j){
   sound.play('retry');begin('miss',828);buttons();return
  }
  g.s.stones.push(i)
+ if(g.s.stones.length===2)g.lookAt=g.t
  if(g.s.stones.length===3){
   award(g.s,4);g.s.won=true;g.s.scene='win';store()
-  begin('wake',5070);sound.play('gem')
+  g.waitForEyes=Math.max(0,eyeTime-(g.t-g.lookAt))
+  begin('wake',endTime+g.waitForEyes);sound.play('gem')
  }else{
   sound.play(g.s.stones.length===1?'heart':'magic')
   stable()
@@ -187,7 +193,7 @@ function transition(){
 const cues={
  intro:[[1070,'magic'],[2422,'ice'],[3280,'land']],
  travel:Array.from({length:8},(_,i)=>[i*193,'step']),
- wake:[[510,'ice'],[1111,'gem'],[1829,'jump'],[2674,'wing'],[3400,'wing'],[4200,'wing']],
+ wake:[[390,'ice'],[1140,'gem'],[jumpStart,'jump'],[2780,'wing'],...Array.from({length:4},(_,i)=>[airborne+(i+.34)*beat,'wing'])],
  reward:[[481,'gem'],[2004,'click']],
  skill:[[231,'swing']],
  hit:[
@@ -207,7 +213,8 @@ function tick(now){
  g.t+=delta;g.dt+=delta
  if(g.action){
   const list=g.action==='hit'?cues.hit[g.level]:cues[g.action]
-  while(list?.[g.cue]&&g.dt>=list[g.cue][0])sound.play(list[g.cue++][1])
+  const time=g.dt-(g.action==='wake'?g.waitForEyes:0)
+  while(list?.[g.cue]&&time>=list[g.cue][0])sound.play(list[g.cue++][1])
   if(g.action==='intro'){
    const l=Math.min(2,Math.floor(g.dt/3210))
    if(g.line!==l){g.line=l;buttons()}
@@ -318,8 +325,8 @@ async function boot(){
   const res=await fetch('words.json')
   if(!res.ok)throw Error(res.status)
   const words=await res.json()
-  // Картинки обновляются вместе с версией игры, даже если браузер помнит старые PNG.
-  const version=new URL(import.meta.url).search
+  // Версия рисунков для слов хранится отдельно от анимации.
+  const version='?v=bricks1'
   g.words=new Map(words.map(w=>[w.id,{...w,image:w.image+version}]))
   g.data=restore(words);g.settings=g.data.settings;g.s=g.data.story
   await Promise.all([document.fonts.load('64px Russo'),document.fonts.load('36px Nunito')])

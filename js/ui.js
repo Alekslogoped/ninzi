@@ -1,6 +1,6 @@
 import {names,labels,places,unlocked,instructions} from './model.js'
-import {guardX,chestXY} from './art.js'
-import {prop} from './assets.js'
+import {guardX,chestXY} from './art.js?gold2'
+import {prop} from './assets.js?gold2'
 const paths={
  sound:'<path d="M4 9h4l5-5v16l-5-5H4Z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/>',
  mute:'<path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/>',
@@ -70,7 +70,7 @@ export function ui(g){
  if(scene==='final'){
   if(action==='wake')return ''
   const colors=['Красный','Зелёный','Синий']
-  return banner(action==='miss'?'Попробуй другое гнездо':instructions[4])+colors.map((name,i)=>s.stones.includes(i)?'':target('socket'+i,'Гнездо • '+name,...chestXY(i),82,82)).join('')+
+  return banner(action==='miss'?'Попробуй другое гнездо':instructions[4])+colors.map((name,i)=>s.stones.includes(i)?'':target('socket'+i,'Гнездо • '+name,...chestXY(i),63,63)).join('')+
    '<div class="center gems">'+colors.map((name,i)=>'<button class="ruby '+(g.selected===i?'selected':'')+'" data-do="gem'+i+'" aria-label="'+name+' кристалл" '+(s.stones.includes(i)?'disabled':'')+'><img draggable="false" src="'+prop('gem'+i)+'" alt=""></button>').join('')+'</div>'
  }
  if(scene==='win')return heading('Ты — мастер звука Ш!')+'<div class="center winBtns">'+big('reset','Сыграть ещё')+big('awaken','Повторить пробуждение','blue')+big('map','На карту','blue')+'</div>'

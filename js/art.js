@@ -1,5 +1,7 @@
-import {images,frame,size,prop,bg} from './assets.js'
-import {heroes,worlds,sockets,mapNodes,route} from './model.js'
+import {introPose,finalPose,flight,project,jumpStart,jumpTime,airborne,beat} from './dragon.js'
+export {chestXY} from './dragon.js'
+import {images,frame,size,prop,bg} from './assets.js?gold2'
+import {heroes,worlds,mapNodes,route} from './model.js'
 const c=document.querySelector('canvas').getContext('2d',{alpha:false})
 const PI=Math.PI,sin=Math.sin,cos=Math.cos
 export const sat=v=>Math.min(1,Math.max(0,v))
@@ -70,10 +72,11 @@ function hero(id,x,y,height,act='idle',p,angle=0,alpha=1){
  draw(frame(id,act,k),x,y,w,w,id==='shadow'?.55:.46,.857,angle,alpha)
 }
 function cycle(a,s=145){return (clock/(s*size(a)))%1}
-function dragon(act,x,y,w,p,alpha=1,flip=false){
- const n=size(act),i=Math.min(n-1,Math.floor(sat(p??cycle(act,act==='fly'?68:267))*n))
- c.save();c.translate(x,y);if(flip)c.scale(-1,1)
- draw(frame('dragon',act,i),0,0,w,w,.5,.805,0,alpha);c.restore()
+function dragon(pose,view){
+ const key=frame('dragon',pose.name,pose.i),im=images.get(key)
+ const [x,y]=project(pose.data,0,view)
+ const scale=view.scale*2
+ draw(key,x,y,(im.sourceWidth||im.width)*scale,(im.sourceHeight||im.height)*scale,0,0)
 }
 function bgPlate(key,offset=0){
  draw(bg(key),960+offset,540,1920+Math.abs(offset)*2,1080+Math.abs(offset)*1.13)
@@ -81,7 +84,6 @@ function bgPlate(key,offset=0){
 function gem(i,x,y,r,a=1){
  glow(x,y,r,gemColors[i],a*.67);fit(prop('gem'+i),x,y,r,a)
 }
-export const chestXY=(i,x=1110,y=864,w=1232)=>[x+(sockets[i][0]-.5)*w,y+(sockets[i][1]-.805)*w]
 function home(t){
  shade(1368,926,565)
  draw(bg('statue'),1360,557,1005)
@@ -94,16 +96,15 @@ function home(t){
  glow(x,y,43,'#e156ff',sin(PI*u));spark(x,y,13,'#fff5ff',sin(PI*u))
 }
 function intro(t){
- const x=1310,y=891,w=1250
+ const x=1260,y=877,view={x,y,scale:.665},pose=introPose(t)
  shade(x,y,470);shade(379,871,273)
  hero('shadow',379,871,532,t<1700?'cast':'idle',sat(t/1650))
- const dark=ease((t-2100)/1600)
- dragon(dark===1?'sleep':'wake',x,y,w,dark===1?cycle('sleep',267):1-dark)
+ dragon(pose,view)
  for(let i=0;i<3;i++){
-  let [sx,sy]=chestXY(i,x,y,w),u=ease((t-1050-i*243)/1250)
+  let [sx,sy]=project(pose.data,i+1,view),u=ease((t-1050-i*243)/1250)
   const xx=lerp(sx,215,u),yy=lerp(sy,416,u)-222*sin(u*PI)
   glow(xx,yy,99,'#c080ff',sin(PI*u))
-  gem(i,xx,yy,65+43*sin(u*PI),sat((1-u)*6))
+  gem(i,xx,yy,54+43*sin(u*PI),sat((1-u)*6))
  }
  burst(233,424,(t-2600)/760,'#e69bff')
 }
@@ -272,39 +273,53 @@ function reward(g){
  gem(level,xx,yy,lerp(193,67,grab),sat((u-.32)*2))
 }
 function final(g){
- const count=g.s.stones.length,t=g.dt,active=g.action==='wake'
- const jump=active?sat((t-1763)/923):0,fly=active?sat((t-2686)/2350):0
- const scroll=ease(fly*2.1)
- if(fly>0){
-  draw(bg('map'),960-(1-fly)*498,1184-scroll*604,3111,1750,.5,.5,0,scroll)
-  c.fillStyle='rgba(150,214,255,'+(.29*scroll)+')';c.fillRect(0,0,1920,1080)
+ const active=g.action==='wake',count=g.s.stones.length
+ const t=active?g.dt-(g.waitForEyes||0):0,pose=finalPose(g,t)
+ const view=flight(t),{x,y,scale,pan,lift,travel}=view
+ const jump=active?sat((t-jumpStart)/jumpTime):0
+ if(pan>0){
+  draw(bg('map'),960-645+1240*travel,940-pan*92-514*travel,3420,1924,.5,.5,0,pan)
+  c.fillStyle='rgba(162,211,255,'+(.27*pan)+')';c.fillRect(0,0,1920,1080)
+  for(let i=0;i<6;i++)glow((825*i+t*.41)%2320-200,840+123*sin(i*29),184,'#ffffff',pan*.28)
  }
- const x=1110-fly*459,y=864-133*scroll-32*sin(fly*PI*5),w=1232-89*scroll
- if(!fly)shade(x,864,472)
- const pose=fly?'fly':active?'wake':count===2?'look':'sleep'
- dragon(pose,x,y,w,active&&!fly?ease((t-222)/1400):undefined)
- if(!fly){
-  for(let i=0;i<3;i++){
-   const [sx,sy]=chestXY(i)
-   if(g.s.stones.includes(i))gem(i,sx,sy,70)
-   else{
-    const strong=i===g.selected
-    glow(sx,sy,strong?80:42,gemColors[i],strong?.77:.46)
-    c.beginPath();c.arc(sx,sy,36,0,7);c.strokeStyle=gemColors[i];c.lineWidth=strong?9:5;c.stroke()
-   }
+ if(lift<1){
+  c.save()
+  c.translate(x,858);c.scale(1-lift*.82,1-lift*.82)
+  shade(1,-4,541);shade(-104,0,118);shade(-291,-13,105);shade(88,-11,111)
+  c.restore()
+ }
+ dragon(pose,view)
+ for(let i=0;i<3;i++){
+  const [sx,sy]=project(pose.data,i+1,view)
+  if(g.s.stones.includes(i))gem(i,sx,sy,80*scale)
+  else{
+   const strong=i===g.selected
+   glow(sx,sy,strong?60:36,gemColors[i],strong?.85:.46)
+   c.beginPath()
+   for(let j=0;j<6;j++)c.lineTo(sx+24*cos(j*PI/3+PI/6),sy+24*sin(j*PI/3+PI/6))
+   c.closePath();c.strokeStyle=gemColors[i];c.lineWidth=strong?7:4;c.stroke()
   }
-  if(count>0)glow(936,583,161,'#ffcf36',.18+.14*sin(clock/309))
  }
+ const [sx,sy]=project(pose.data,1,view)
+ if(count>0&&t<1670)glow(sx,sy+26,133,'#ffcf36',(.19+.1*sin(clock/245))*sat(2-t/825))
  if(active){
-  burst(956,552,sat((t-449)/1178),'#fff892',455)
-  bricks(1176,562,sat((t-629)/881),3,10)
+  burst(sx,sy+20,sat((t-342)/1230),'#fff892',466)
+  burst(x-56,843,sat((t-2710)/758),'#fff7db',265)
+  for(let i=0;i<21;i++){
+   const v=sat((t-151-i*54)/630),a=i*2.4,d=120+(i%5)*76
+   if(v>0&&v<1)spark(sx+cos(a)*v*d,sy+sin(a)*d*v-76*v,16,'#fff4af',sin(v*PI))
+  }
  }
- const hx=lerp(368,x+w*.021,jump),hy=lerp(891,y-w*.164,jump)-396*sin(jump*PI)
- if(!jump)shade(368,892,178)
+ const [backX,backY]=project(pose.data,4,view)
+ const wobble=lift*sin((t-airborne)*PI*2/beat-1.1)
+ const arc=sat((jump-.105)/.895),seatTime=t-jumpStart-jumpTime
+ const hx=lerp(368,backX+10,arc*(1.31-.31*arc))
+ const hy=lerp(891,backY+29,arc)-463*4*arc*(1-arc)
+ if(arc<.4)shade(368,892,178*(1-ease(arc/.4)))
  c.save();c.translate(hx,hy)
- if(jump>.75)c.scale(-1,1)
- if(jump===1)shade(0,-66,69)
- hero(g.hero,0,0,lerp(362,245,jump),jump===1?'ride':jump?'jump':'idle',jump===1?cycle('ride',142):jump)
+ if(jump===1)shade(0,-40,87)
+ const stance=jump===1?'saddle':jump?'mount':'idle'
+ hero(g.hero,0,0,lerp(362,scale*325,ease(arc/.59)),stance,jump===1?(seatTime%beat)/beat:jump,.043*wobble)
  c.restore()
 }
 export function paint(g){

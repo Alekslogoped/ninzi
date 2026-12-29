@@ -1,5 +1,6 @@
+import {poses} from './poses.js'
 import {heroes,worlds} from './model.js'
-const sizes={idle:6,blink:2,run:8,jump:10,land:4,strike:10,skill:12,throw:9,block:6,win:8,ride:4,trophy:2,cast:10,shock:6,fall:6,sleep:6,look:7,gold:6,wake:13,fly:12}
+const sizes={idle:6,blink:2,run:8,jump:10,land:4,strike:10,skill:12,throw:9,block:6,win:8,mount:32,saddle:12,trophy:2,cast:10,shock:6,fall:6}
 export const frame=(id,action,i)=>'assets/characters/'+id+'/'+action+'/'+String(i+1).padStart(2,'0')+'.webp'
 export const size=action=>sizes[action]
 export const bg=id=>'assets/world/'+id+'.webp'
@@ -8,11 +9,17 @@ export const images=new Map()
 const pending=new Map()
 async function read(url){
  const im=new Image()
- im.src=url
+ const dragon=url.includes('/dragon/')
+ im.src=dragon?url+'?gold2':url
  await im.decode()
  if(url.includes('/characters/')&&window.createImageBitmap&&innerWidth<1500){
-  const w=Math.min(im.width,url.includes('/dragon/')?900:576)
-  try{return await createImageBitmap(im,{resizeWidth:w,resizeHeight:w,resizeQuality:'high'})}catch{}
+  const w=dragon?Math.round(im.width*Math.min(1,Math.max(.56,innerWidth/1560))):Math.min(im.width,576)
+  const h=Math.round(im.height*w/im.width)
+  try{
+   const bitmap=await createImageBitmap(im,{resizeWidth:w,resizeHeight:h,resizeQuality:'high'})
+   if(dragon){bitmap.sourceWidth=im.width;bitmap.sourceHeight=im.height}
+   return bitmap
+  }catch{}
  }
  return im
 }
@@ -41,14 +48,15 @@ export function manifest(g){
  const {scene,level,hero,round,words}=g
  const urls=[bg(scene==='map'?'map':scene==='task'?worlds[level]:'temple')]
  const add=(id,...acts)=>acts.forEach(act=>{
-  for(let i=0;i<sizes[act];i++)urls.push(frame(id,act,i))
+  const count=id==='dragon'?poses[act].length:sizes[act]
+  for(let i=0;i<count;i++)urls.push(frame(id,act,i))
  })
  const items=(...ids)=>urls.push(...ids.map(prop))
  const series=(id,n)=>items(...Array.from({length:n},(_,i)=>id+i))
  if(scene==='home')urls.push(bg('statue'))
  if(scene==='intro'){
   add('shadow','idle','blink','cast')
-  add('dragon','sleep','gold','wake')
+  add('dragon','sleep','gold','look','wake')
  }
  if(scene==='choose')for(const id of heroes)add(id,'idle','blink','skill')
  if(scene==='map')add(hero,'idle','blink','run')
@@ -62,10 +70,9 @@ export function manifest(g){
   if(level===3){add(hero,'strike','block');add('shadow','idle','blink','cast','shock','fall')}
  }
  if(scene==='final'){
-  add('dragon','sleep','look','wake','fly')
-  add(hero,'idle','blink','jump','ride')
+  add('dragon','sleep','look','blink','wake','leap','fly')
+  add(hero,'idle','blink','mount','saddle')
   urls.push(bg('map'))
-  series('brick',4)
  }
  if(scene==='win'){add(hero,'trophy');items('brick0')}
  if(!['home','choose','win'].includes(scene))series('gem',3)
