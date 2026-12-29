@@ -1,7 +1,8 @@
 import {introPose,finalPose,flight,project,jumpStart,jumpTime,airborne,beat} from './dragon.js'
 export {chestXY} from './dragon.js'
-import {images,frame,size,prop,bg} from './assets.js?shield1'
-import {heroes,worlds,mapNodes,route} from './model.js'
+import {images,frame,size,prop,bg} from './assets.js?motion1'
+import {heroes,worlds} from './model.js'
+import {mapPose,guardOffset,travelTime} from './motion.js'
 const c=document.querySelector('canvas').getContext('2d',{alpha:false})
 const PI=Math.PI,sin=Math.sin,cos=Math.cos
 export const sat=v=>Math.min(1,Math.max(0,v))
@@ -61,10 +62,11 @@ function bricks(x,y,u,kind=1,amount=16){
  }
 }
 function hero(id,x,y,height,act='idle',p,angle=0,alpha=1){
- if(act==='idle'){
+ if(act==='idle'||act==='idleLeft'){
   const delay=(heroes.indexOf(id)+2)*267
-  if(id!=='guard'&&(clock+delay)%(3300+delay)<139)act='blink'
-  p=act==='blink'?0:(clock/(1470+delay*.44))%1
+  const blink=id!=='guard'&&(clock+delay)%(3300+delay)<139
+  if(blink)act=act==='idleLeft'?'blinkLeft':'blink'
+  p=blink?0:(clock/(1470+delay*.44))%1
  }
  let n=size(act)
  const k=Math.min(n-1,Math.floor(sat(p||0)*n))
@@ -124,16 +126,10 @@ function choose(g){
  })
 }
 function map(g){
- const i=g.destination
- let [x,y]=mapNodes[i]
- const moving=g.action==='travel'
- if(moving){
-  const m=4*(i-1)+sat(g.dt/1620)*4,k=Math.min(Math.floor(m),15),u=m-k
-  x=lerp(route[k][0],route[k+1][0],u);y=lerp(route[k][1],route[k+1][1],u)
- }
+ const {x,y,action,phase}=mapPose(g.destination,g.action==='travel'?g.dt:travelTime)
  glow(x,y,138,'#ffca25',.84)
  shade(x,y,116)
- hero(g.hero,x,y,205,moving?'run':'idle',cycle('run',73))
+ hero(g.hero,x,y,205,action,phase)
 }
 // The shield has transparent side margins. Keep its visible face, pointer
 // target and projectile in the same coordinate system in all three lanes.
@@ -181,7 +177,8 @@ function lava(g,item,act,t,arrival){
 }
 function forest(g,item,act,t,arrival){
  const {guard,x,y}=shieldAt(g.round.index)
- const approach=293*(1-arrival)
+ const entry=g.action==='arrive'?sat(t/g.duration):1
+ const approach=guardOffset(entry)
  const [bound,dx,dy]=shieldArt[g.round.ids[g.round.index]]??[208,0,-6]
  const aimX=x+dx,aimY=y+dy
  const s=act?sat((t-358)/492):0
@@ -192,7 +189,7 @@ function forest(g,item,act,t,arrival){
   const p=hit?sat(dt/267):0
   const gx=guard+approach+p*54
   shade(gx,878,235)
-  hero('guard',gx,885,626,arrival<1?'run':hit?'shock':'idle',hit?p:arrival,-.19*p,1-p)
+  hero('guard',gx,885,626,entry<1?'enter':hit?'shock':'idle',hit?p:entry,-.19*p,1-p)
  }
  if(!hit){
   const scale=c.canvas.width/1920
@@ -223,11 +220,13 @@ function ice(g,item,act,t,arrival){
   const xx=1349+((j%3)-1)*195,yy=745-Math.floor(j/3)*162
   draw(prop('ice'),xx,yy,207,183,.5,.5,0,j===remaining-1?1-u:.87)
  }
- const walk=act?ease(t/423)-ease((t-1030)/497):0
+ const returning=t>=1141
+ const walk=!act?0:returning?1-ease((t-1141)/386):ease(t/410)
  const px=363+344*walk
  shade(px,875,225)
- let moving=act&&(t<410||t>1141)
- hero(g.hero,px,875,459,!act?'idle':moving?'run':'strike',moving?cycle('run',58):sat((t-407)/738))
+ if(!act||t>=1527)hero(g.hero,px,875,459)
+ else if(t<410||returning)hero(g.hero,px,875,459,returning?'left':'right',((returning?1-walk:walk)+.125)%1)
+ else hero(g.hero,px,875,459,'strike',sat((t-410)/731))
  if(!hit){
   const w=lerp(268,474,arrival),xx=lerp(1327,x,arrival),yy=lerp(621,y,arrival)
   draw(prop('ice'),xx,yy,w,w)

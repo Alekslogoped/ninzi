@@ -1,8 +1,9 @@
 import {eyeTime,airborne,endTime,beat,jumpStart} from './dragon.js'
 import {heroes,session,restore,save,award,makeRound,unlocked,positions} from './model.js'
-import {load,manifest,prop} from './assets.js?shield1'
-import {paint,chestXY} from './art.js?shield1'
-import {ui,nav} from './ui.js?shield1'
+import {travelTime} from './motion.js'
+import {load,manifest,prop} from './assets.js?motion1'
+import {paint,chestXY} from './art.js?motion1'
+import {ui,nav} from './ui.js?motion1'
 import {openSettings,confirmDialog} from './settings.js'
 import * as sound from './sound.js'
 const $=s=>document.querySelector(s),stage=$('#stage'),loader=$('#loader'),dialog=$('#dialog')
@@ -57,7 +58,7 @@ async function show(scene,travel=false){
  if(scene==='choose')g.select=g.s.chosen?g.s.hero:null
  if(scene==='map'){
   g.destination=unlocked(g.s)
-  if(travel&&g.destination)begin('travel',1620)
+  if(travel&&g.destination)begin('travel',travelTime)
  }
  if(scene==='task'){
   g.round=g.s.rounds[g.level]
@@ -192,7 +193,7 @@ function transition(){
 }
 const cues={
  intro:[[1070,'magic'],[2422,'ice'],[3280,'land']],
- travel:Array.from({length:8},(_,i)=>[i*193,'step']),
+ travel:Array.from({length:8},(_,i)=>[i*travelTime/8,'step']),
  wake:[[390,'ice'],[1140,'gem'],[jumpStart,'jump'],[2780,'wing'],...Array.from({length:4},(_,i)=>[airborne+(i+.34)*beat,'wing'])],
  reward:[[481,'gem'],[2004,'click']],
  skill:[[231,'swing']],
