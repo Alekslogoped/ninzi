@@ -1,6 +1,6 @@
 import {names,labels,places,unlocked,instructions} from './model.js'
-import {guardX,chestXY} from './art.js?gold2'
-import {prop} from './assets.js?gold2'
+import {shieldAt,chestXY} from './art.js?shield1'
+import {prop} from './assets.js?shield1'
 const paths={
  sound:'<path d="M4 9h4l5-5v16l-5-5H4Z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/>',
  mute:'<path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/>',
@@ -61,7 +61,7 @@ export function ui(g){
    content+='<div class="segments">'+round.ids.map((_,i)=>'<i class="'+(i<current+Number(g.dim)?'off':'')+'"></i>').join('')+'</div>'
    content+='<div class="center answers">'+labels.map((label,i)=>big('answer'+i,'<div class="blocks">'+labels.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('')+'</div>'+label,'choice')).join('')+'</div>'
   }else if(!action){
-   const [x,y,w,h]=[[1019,674,504,629],[guardX(current),671,469,456],[1137,637,497,498]][level]
+   const [x,y,w,h]=[[1019,674,504,629],shieldAt(current).target,[1137,637,497,498]][level]
    content+=target('hit','Назвать предмет',x,y,w,h)
   }
   if((settings.captions||g.hint)&&action!=='hit')content+='<div id="hint" class="panel '+(level===3?'fight':'')+'">'+g.words.get(round.ids[current]).word+'</div>'

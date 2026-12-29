@@ -1,8 +1,8 @@
 import {eyeTime,airborne,endTime,beat,jumpStart} from './dragon.js'
 import {heroes,session,restore,save,award,makeRound,unlocked,positions} from './model.js'
-import {load,manifest,prop} from './assets.js?gold2'
-import {paint,chestXY} from './art.js?gold2'
-import {ui,nav} from './ui.js?gold2'
+import {load,manifest,prop} from './assets.js?shield1'
+import {paint,chestXY} from './art.js?shield1'
+import {ui,nav} from './ui.js?shield1'
 import {openSettings,confirmDialog} from './settings.js'
 import * as sound from './sound.js'
 const $=s=>document.querySelector(s),stage=$('#stage'),loader=$('#loader'),dialog=$('#dialog')

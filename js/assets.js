@@ -10,7 +10,7 @@ const pending=new Map()
 async function read(url){
  const im=new Image()
  const dragon=url.includes('/dragon/')
- im.src=dragon?url+'?gold2':url
+ im.src=dragon?url+'?gold2':url===prop('shield')?url+'?amethyst1':url
  await im.decode()
  if(url.includes('/characters/')&&window.createImageBitmap&&innerWidth<1500){
   const w=dragon?Math.round(im.width*Math.min(1,Math.max(.56,innerWidth/1560))):Math.min(im.width,576)

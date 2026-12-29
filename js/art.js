@@ -1,6 +1,6 @@
 import {introPose,finalPose,flight,project,jumpStart,jumpTime,airborne,beat} from './dragon.js'
 export {chestXY} from './dragon.js'
-import {images,frame,size,prop,bg} from './assets.js?gold2'
+import {images,frame,size,prop,bg} from './assets.js?shield1'
 import {heroes,worlds,mapNodes,route} from './model.js'
 const c=document.querySelector('canvas').getContext('2d',{alpha:false})
 const PI=Math.PI,sin=Math.sin,cos=Math.cos
@@ -135,7 +135,19 @@ function map(g){
  shade(x,y,116)
  hero(g.hero,x,y,205,moving?'run':'idle',cycle('run',73))
 }
-export const guardX=index=>[1323,1490,1156][index%3]
+// The shield has transparent side margins. Keep its visible face, pointer
+// target and projectile in the same coordinate system in all three lanes.
+const shieldWidth=460,shieldHeight=398
+export function shieldAt(index){
+ const guard=[1390,1557,1223][index%3],x=guard-154,y=639
+ return {guard,x,y,target:[x,y,388,shieldHeight]}
+}
+// Width and offsets within the tapered ivory panel, keyed by word, not turn.
+const shieldArt={
+ car:[248,4,-17],porridge:[248,-7,8],pear:[248,4,5],ears:[248,1,0],
+ cat:[230,12,-1],horse:[224,7,-4],cherry:[248,-4,0],sack:[248,0,-5],
+ pillow:[234,0,-6],tower:[248,1,3],cannon:[248,-1,1],rooster:[240,11,-1]
+}
 function lava(g,item,act,t,arrival){
  const fly=sat((t-307)/677),follow=ease((t-1080)/528),step=act?follow:0
  const pan=step*655
@@ -168,30 +180,39 @@ function lava(g,item,act,t,arrival){
  }
 }
 function forest(g,item,act,t,arrival){
- const x=guardX(g.round.index),y=671
+ const {guard,x,y}=shieldAt(g.round.index)
+ const approach=293*(1-arrival)
+ const [bound,dx,dy]=shieldArt[g.round.ids[g.round.index]]??[208,0,-6]
+ const aimX=x+dx,aimY=y+dy
  const s=act?sat((t-358)/492):0
  const hit=act&&t>=850,dt=t-850
  shade(374,874,222)
  hero(g.hero,374,874,486,act&&t<793?'throw':'idle',sat(t/793))
  if(!hit||dt<267){
   const p=hit?sat(dt/267):0
-  const gx=x+293*(1-arrival)+p*54
-  shade(gx,864,232)
+  const gx=guard+approach+p*54
+  shade(gx,878,235)
   hero('guard',gx,885,626,arrival<1?'run':hit?'shock':'idle',hit?p:arrival,-.19*p,1-p)
  }
- const sy=y+(1-arrival)*190
  if(!hit){
-  draw(prop('shield'),x,sy,461,461,.5,.5,0,arrival)
-  fit(item,x,sy,274,arrival)
+  const scale=c.canvas.width/1920
+  c.save()
+  c.shadowColor='#1b073263';c.shadowBlur=12*scale
+  c.shadowOffsetX=4*scale;c.shadowOffsetY=8*scale
+  draw(prop('shield'),x+approach,y,shieldWidth,shieldHeight,.5,.5,0,arrival)
+  c.shadowColor='#3c1a301f';c.shadowBlur=8*scale
+  c.shadowOffsetX=0;c.shadowOffsetY=6*scale
+  fit(item,aimX+approach,aimY,bound,arrival)
+  c.restore()
  }else{
   for(const sign of [-1,1]){
    c.save();c.translate(x+sign*dt*.45,y+dt*dt*.0012);c.rotate(sign*dt*.002)
-   c.beginPath();c.rect(sign<0?-241:0,-241,241,482);c.clip()
-   draw(prop('shield'),0,0,461,461,.5,.5,0,sat(1-dt/480));c.restore()
+   c.beginPath();c.rect(sign<0?-shieldWidth/2:0,-shieldHeight/2,shieldWidth/2,shieldHeight);c.clip()
+   draw(prop('shield'),0,0,shieldWidth,shieldHeight,.5,.5,0,sat(1-dt/480));c.restore()
   }
-  burst(x,y,sat(dt/519));bricks(x,y,sat((dt-154)/605))
+  burst(aimX,aimY,sat(dt/519));bricks(aimX,aimY,sat((dt-154)/605))
  }
- if(act&&t<871)fit(prop('star'),lerp(489,x,s),lerp(649,y,s)-95*sin(PI*s),124,1,s*11)
+ if(act&&t<871)fit(prop('star'),lerp(489,aimX,s),lerp(649,aimY,s)-95*sin(PI*s),124,1,s*11)
 }
 function ice(g,item,act,t,arrival){
  const u=act?sat((t-877)/627):0,hit=act&&t>=877
@@ -339,7 +360,8 @@ export function paint(g){
   ;[lava,forest,ice,battle][level](g,key,act,dt,arrival)
   if(act){
    const u=ease((dt-837)/501)
-   if(u>0&&u<1)fit(prop('brick0'),lerp(991,107,u),lerp(604,189,u)-197*sin(PI*u),86-21*u,1,u*5)
+   const origin=level===1?shieldAt(g.round.index):{x:991,y:604}
+   if(u>0&&u<1)fit(prop('brick0'),lerp(origin.x,107,u),lerp(origin.y,189,u)-197*sin(PI*u),86-21*u,1,u*5)
   }
  }
  if(scene==='final')final(g)
