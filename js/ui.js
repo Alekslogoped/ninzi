@@ -42,7 +42,7 @@ function logo(){
  '<path d="M80 70 275 52 241 70 269 82 98 86 150 76ZM860 70 665 52 699 70 671 82 842 86 790 76Z" stroke="#753118" stroke-width="7"/>'+
  text('ТАЙНА',102,99)+text('ЗОЛОТОГО',250,149)+text('ДРАКОНА',404,158)+'</g></svg><div class="subtitle">Звук [Ш]</div></div>'
 }
-const stations=[[357,884],[950,1000],[1594,931],[1700,246],[697,371]]
+const stations=[[425,884],[950,1000],[1594,931],[1700,246],[697,371]]
 export function ui(g){
  const {scene,data,s,action,round,level,settings}=g
  if(scene==='home')return logo()+'<div class="start">'+big('play',icon('play')+(data.story?'Продолжить':'Играть'))+(data.story?big('reset','Новая игра','blue'):'')+'</div>'

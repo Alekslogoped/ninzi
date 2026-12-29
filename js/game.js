@@ -3,7 +3,7 @@ import {heroes,session,restore,save,award,makeRound,unlocked,positions} from './
 import {travelTime} from './motion.js'
 import {load,manifest,prop} from './assets.js?motion1'
 import {paint,chestXY} from './art.js?motion1'
-import {ui,nav} from './ui.js?motion1'
+import {ui,nav} from './ui.js?logoland1'
 import {openSettings,confirmDialog} from './settings.js'
 import * as sound from './sound.js'
 const $=s=>document.querySelector(s),stage=$('#stage'),loader=$('#loader'),dialog=$('#dialog')

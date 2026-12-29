@@ -5,6 +5,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 body{font:36px Nunito,sans-serif;background:#11152e;color:#fff;user-select:none}
 #stage{width:1920px;height:1080px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,0));touch-action:none;isolation:isolate;overflow:hidden;background:#242044 url(assets/world/temple.webp) center/cover}
 #world,#nav,#ui,#loader{position:absolute;inset:0}
+#logoland{position:absolute;left:32px;bottom:26px;width:124px;height:auto;pointer-events:none;filter:drop-shadow(0 0 1px white) drop-shadow(0 0 1px white) drop-shadow(0 0 2px white) drop-shadow(0 0 4px #fff8e9)}
 #nav,#ui{pointer-events:none}
 button{pointer-events:auto;font:inherit;cursor:pointer;color:inherit;background:none;border:none;padding:0;touch-action:manipulation;transition:filter .16s,scale .16s;white-space:nowrap}
 button:disabled{cursor:default}
@@ -88,8 +89,9 @@ dialog button:disabled{opacity:.5}
 @media(max-height:530px){dialog header,dialog footer{position:static}dialog{font-size:18px}}
 
 .target[aria-pressed=true] .heroName{background:linear-gradient(#ffe798,#ffb429);color:#542124;text-shadow:0 2px #ffffff6e}
-.switch{left:43px;right:auto;bottom:44px}
-@media(max-height:550px),(max-width:980px){.switch{bottom:21px;font-size:39px}.winBtns .blue,.winBtns .primary{font-size:47px}}
+.switch{left:425px;right:auto;bottom:44px;transform:translateX(-50%)}
+.winBtns .blue,.winBtns .primary{font-size:47px}
+@media(max-height:550px),(max-width:980px){.switch{bottom:21px;font-size:39px}}
 .replicas{left:43%;font-size:41px}
 @media(max-width:980px),(max-height:550px){.replicas{font-size:39px}.skip:not(.switch){right:33px}}
 #world{width:1920px;height:1080px}
