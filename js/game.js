@@ -318,7 +318,9 @@ async function boot(){
   const res=await fetch('words.json')
   if(!res.ok)throw Error(res.status)
   const words=await res.json()
-  g.words=new Map(words.map(w=>[w.id,w]))
+  // Картинки обновляются вместе с версией игры, даже если браузер помнит старые PNG.
+  const version=new URL(import.meta.url).search
+  g.words=new Map(words.map(w=>[w.id,{...w,image:w.image+version}]))
   g.data=restore(words);g.settings=g.data.settings;g.s=g.data.story
   await Promise.all([document.fonts.load('64px Russo'),document.fonts.load('36px Nunito')])
   show('home');requestAnimationFrame(tick)
